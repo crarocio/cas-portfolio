@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es" data-pal="fusion">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi CAS · portfolio</title>
+<meta name="claude:search" content="Portfolio interactivo de CAS (Creatividad, Actividad y Servicio) del Bachillerato Internacional, en español. Se arrastran pegatinas y polaroids, se abre un menú en forma de vinilo, se filtran experiencias por área y por los 7 resultados de aprendizaje, se abren expedientes con las 5 etapas, reflexiones y un tablero de evidencias, y se escuchan entrevistas en cintas de casete. Estética de collage oscuro con naranja y lavanda.">
+<meta name="description" content="Portfolio de CAS (Creatividad, Actividad y Servicio) · IB Diploma">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<!-- capas de ambiente -->
+<div class="dots"></div>
+<div class="glow" id="glow"></div>
+<div class="grain"></div>
+<div id="cursor"><div class="ring"><span></span></div><div class="dot"></div></div>
+<div class="progress" id="progress"></div>
+
+<!-- pantalla de carga -->
+<div id="loader">
+  <div class="lt mono"><span id="ld-name">CAS portfolio</span><span>cargando recuerdos…</span></div>
+  <div>
+    <div class="count"><span id="ld-n">0</span><i>%</i></div>
+    <div class="bar"><b id="ld-b"></b></div>
+  </div>
+</div>
+
+<!-- navegación -->
+<header class="nav" id="nav">
+  <a href="#inicio" class="logo" data-cursor="inicio" id="nav-logo">cas</a>
+  <nav class="links" id="links">
+    <span class="pill" id="pill"></span>
+    <a href="#sobre-mi" data-sec="sobre-mi">Sobre mí</a>
+    <a href="#experiencias" data-sec="experiencias" data-area="C">Creatividad</a>
+    <a href="#experiencias" data-sec="experiencias" data-area="A">Actividad</a>
+    <a href="#experiencias" data-sec="experiencias" data-area="S">Servicio</a>
+    <a href="#proyecto" data-sec="proyecto">Proyecto</a>
+    <a href="#entrevistas" data-sec="entrevistas">Entrevistas</a>
+  </nav>
+  <div class="tools">
+    <div class="themes" id="themes" title="Cambiar paleta">
+      <button data-t="fusion" aria-label="Paleta fusión" style="background:linear-gradient(135deg,#FF6B2C 50%,#B9A6F2 50%)"></button>
+      <button data-t="p04" aria-label="Paleta lila" style="background:#B9A6F2"></button>
+      <button data-t="p06" aria-label="Paleta fuego" style="background:#FF6B2C"></button>
+    </div>
+    <button class="iconbtn sound off" id="sound" aria-label="Sonido" data-cursor="sonido">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>
+    </button>
+    <button class="vinylbtn" id="vinyl-open" aria-label="Abrir menú" data-cursor="menú"></button>
+  </div>
+</header>
+
+<!-- menú vinilo -->
+<div id="vinyl" aria-hidden="true">
+  <div class="title">Pon un <em>disco</em><br>y elige.</div>
+  <button class="iconbtn close" id="vinyl-close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="record-wrap" id="record-wrap">
+    <div class="record"><div class="label"></div></div>
+    <div class="reclab"><span id="rec-label">mi CAS</span></div>
+    <div class="record-links" id="record-links"></div>
+    <svg class="tonearm" viewBox="0 0 200 330" fill="none">
+      <circle cx="170" cy="30" r="24" fill="var(--surf2)" stroke="var(--line2)"/>
+      <circle cx="170" cy="30" r="8" fill="var(--main)"/>
+      <path d="M170 30 L150 250 L110 300" stroke="var(--paper)" stroke-width="6" stroke-linecap="round"/>
+      <rect x="88" y="288" width="34" height="22" rx="4" transform="rotate(-40 105 299)" fill="var(--lila)"/>
+    </svg>
+  </div>
+  <div class="hint mono">pasa el ratón · haz clic en una canción</div>
+</div>
+
+<main>
+  <!-- ══════════ INICIO ══════════ -->
+  <section class="hero" id="inicio">
+    <div class="meta-top mono"><span id="hero-school">IB · CAS</span><span id="hero-year">2025 — 2027</span></div>
+    <div class="playground" id="playground"></div>
+    <h1 id="hero-title"><span class="row">Mi <em>CAS</em></span><span class="row"><span class="paren">(</span>portfolio<span class="paren">)</span></span></h1>
+    <div><span class="sig" id="hero-sig"></span></div>
+    <div class="bottom">
+      <p id="hero-p"></p>
+      <a href="#sobre-mi" class="scrolldown mono" data-cursor="baja"><span class="c"></span><span>Empieza aquí</span></a>
+    </div>
+  </section>
+
+  <div class="marquee" id="mq1"><div class="track"></div></div>
+
+  <!-- ══════════ SOBRE MÍ ══════════ -->
+  <section id="sobre-mi">
+    <div class="wrap">
+      <div class="eyebrow mono reveal">01 · Sobre mí</div>
+      <h2 class="h2 split">Hola, soy <em id="ab-name">tú</em>.</h2>
+      <div class="about-grid">
+        <div class="portrait reveal" id="portrait">
+          <figure class="polaroid"><span class="tape"></span><div class="ph" id="ab-photo"></div><figcaption id="ab-cap"></figcaption><div class="glare"></div></figure>
+          <div class="cap" style="--s:110px;--cc:var(--main)">esta<br>soy yo</div>
+        </div>
+        <div>
+          <span class="hello reveal" id="ab-hello">¡hola!</span>
+          <p class="intro reveal d1" id="ab-intro"></p>
+          <div class="facts reveal d2" id="ab-facts"></div>
+          <div class="pocket reveal d3" id="pocket">
+            <span class="lbl mono">✦ ¿Qué hay en mis bolsillos? · mis intereses</span>
+            <span class="lbl2">sacúdelos ↯</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trio">
+        <div class="reveal">
+          <h3>Mis <em>fortalezas</em></h3><p class="sub mono">toca para girar</p>
+          <div class="flips" id="ab-str"></div>
+        </div>
+        <div class="reveal d1">
+          <h3>Por <em>mejorar</em></h3><p class="sub mono">toca para girar</p>
+          <div class="flips" id="ab-imp"></div>
+        </div>
+        <div class="reveal d2">
+          <h3>Mis <em>objetivos</em></h3><p class="sub mono">márcalos cuando los cumplas</p>
+          <div class="goals" id="ab-goals"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CAS PARA MÍ ══════════ -->
+  <section id="cas">
+    <div class="wrap">
+      <div class="eyebrow mono reveal">02 · Qué es CAS para mí</div>
+      <h2 class="h2 split">Más allá <span class="l"><em>del aula</em></span>.</h2>
+      <p class="quote" id="quote"></p>
+      <div class="letters" id="letters"></div>
+    </div>
+  </section>
+
+  <div class="marquee alt" id="mq2"><div class="track"></div></div>
+
+  <!-- ══════════ PROGRESO ══════════ -->
+  <section id="progreso">
+    <div class="wrap">
+      <div class="prog-head">
+        <div>
+          <div class="eyebrow mono reveal">03 · Resultados de aprendizaje</div>
+          <h2 class="h2 split">Los <em>7</em> que<br>tengo que <span class="l"><em>cubrir</em></span>.</h2>
+          <p class="lead reveal">Pasa por encima de cada chapa para leer el resultado y ver en qué experiencias lo he trabajado. Haz clic para filtrar mis experiencias.</p>
+        </div>
+        <div class="ring reveal" id="ring" data-cursor="¡fiesta!">
+          <svg viewBox="0 0 200 200"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--main)"/><stop offset="1" stop-color="var(--lila)"/></linearGradient></defs>
+            <circle class="bg" cx="100" cy="100" r="88"/><circle class="fg" id="ring-fg" cx="100" cy="100" r="88"/></svg>
+          <div class="c"><div><b id="ring-n">0<i>/7</i></b><div class="mono" style="color:var(--mute);margin-top:6px">cubiertos</div></div></div>
+        </div>
+      </div>
+      <div class="caps" id="caps"></div>
+      <div class="hours" id="hours"></div>
+      <div class="timeline reveal">
+        <div class="head"><h3>Mis 18 meses, <em style="color:var(--main)">de un vistazo</em></h3><span class="mono" style="color:var(--mute)">clic en una barra para abrirla →</span></div>
+        <div class="tl-scroll"><div class="tl" id="tl"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ EXPERIENCIAS ══════════ -->
+  <section id="experiencias">
+    <div class="wrap">
+      <div class="eyebrow mono reveal">04 · Experiencias</div>
+      <h2 class="h2 split">Mi archivo de <em>experiencias</em>.</h2>
+      <p class="lead reveal">Cada carpeta es un expediente: qué hice, qué me propuse, las etapas, lo que aprendí y las pruebas. Ábrelas.</p>
+      <div class="tabs reveal" id="tabs"></div>
+      <div class="filters">
+        <div id="active-filter"></div>
+        <div class="view" id="view"><button class="on" data-v="grid">Carpetas</button><button data-v="list">Lista</button></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ PROYECTO ══════════ -->
+  <section id="proyecto">
+    <div class="wrap">
+      <div class="eyebrow mono reveal">05 · Proyecto CAS</div>
+      <h2 class="h2 split">El <em>proyecto</em><br><span class="l"><em>grande</em></span>.</h2>
+      <div class="proj-top">
+        <div class="reveal">
+          <div class="pt" id="pj-title"></div>
+          <p id="pj-desc"></p>
+        </div>
+        <div class="proj-meta reveal d1" id="pj-meta"></div>
+      </div>
+      <div class="stages reveal" id="stages">
+        <div class="line"><b id="st-line"></b></div>
+        <div class="stage-nodes" id="st-nodes"></div>
+      </div>
+      <div class="stage-panel" id="st-panel"></div>
+      <div class="proj-actions reveal">
+        <button class="btn" id="pj-open" data-cursor="abrir"><span>Abrir expediente completo</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="los" id="pj-los"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ENTREVISTAS ══════════ -->
+  <section id="entrevistas">
+    <div class="wrap">
+      <div class="eyebrow mono reveal">06 · Registro de entrevistas</div>
+      <h2 class="h2 split">Tres <em>cintas</em>,<br>tres <span class="l"><em>conversaciones</em></span>.</h2>
+      <p class="lead reveal">Las tres entrevistas formales con mi coordinador/a de CAS. Elige una cinta y dale al play.</p>
+      <div class="deck-wrap">
+        <div class="tapes" id="tapes"></div>
+        <div class="player reveal" id="player">
+          <div class="slot" id="slot"><span class="empty-s">← mete una cinta</span><div class="ins hidden" id="ins"></div></div>
+          <div class="lcd" id="lcd"><div class="h"><span>● cas-deck 3000</span><span>stand by</span></div><div style="color:var(--mute)">Esperando cinta…<span class="caret"></span></div></div>
+          <div class="controls">
+            <button id="c-prev" aria-label="Anterior" data-cursor="anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+            <button id="c-play" aria-label="Reproducir" data-cursor="play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
+            <button id="c-next" aria-label="Siguiente" data-cursor="siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+            <div class="vu" id="vu"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" id="mq3"><div class="track"></div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="bye" id="bye"></div>
+    <div class="foot-row">
+      <div class="mono" id="foot-contact"></div>
+      <a href="#inicio" class="top-btn" data-cursor="arriba" id="top-btn">
+        <svg class="rot" viewBox="0 0 110 110"><defs><path id="circ" d="M55,55 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs>
+          <text font-family="Space Mono" font-size="9" letter-spacing="3" fill="currentColor"><textPath href="#circ">VOLVER ARRIBA ✦ VOLVER ARRIBA ✦ </textPath></text></svg>
+        <span>↑</span>
+      </a>
+      <div class="mono">hecho con ♡ · CAS · IB Diploma</div>
+    </div>
+  </div>
+</footer>
+
+<!-- expediente (modal) -->
+<div id="modal" aria-hidden="true">
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <span class="grabber"></span>
+    <div class="bar">
+      <div class="l"><span class="mono" id="m-num">Expediente</span></div>
+      <div class="r">
+        <button class="iconbtn" id="m-prev" aria-label="Anterior" data-cursor="anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="iconbtn" id="m-next" aria-label="Siguiente" data-cursor="siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="iconbtn" id="m-close" aria-label="Cerrar" data-cursor="cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="scroller" id="m-scroll"><div class="content" id="m-content"></div></div>
+  </div>
+</div>
+
+<!-- visor de evidencias -->
+<div id="lightbox" aria-hidden="true">
+  <button class="iconbtn xclose" id="lb-close" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="navl" id="lb-prev" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="stage"><div class="media" id="lb-media"></div><div class="cap2"><h4 id="lb-t"></h4><span class="mono" id="lb-k" style="color:var(--mute)"></span></div></div>
+  <button class="navr" id="lb-next" aria-label="Siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
